@@ -1,4 +1,5 @@
 ---
+import shantellCyr from "../assets/fonts/shantell-cyrillic.woff2?url";
 import Base from "../layouts/Base.astro";
 import Section from "../components/Section.astro";
 import Header from "../components/Header.astro";
@@ -64,7 +65,7 @@ const jsonLd = {
 ---
 <Base lang="uk" title={title} description={description}>
   <Fragment slot="head">
-    <link rel="preload" href="/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={shantellCyr} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="uk_UA" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} data-rec="SEO-R004" />
