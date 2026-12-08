@@ -1,0 +1,48 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+import FutureLink from "./FutureLink.astro";
+import { phone, email, hours, locations, socials, nav, FUTURE } from "../data/site";
+const year = 2026;
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <a class="footer__logo" href="#hero" aria-label="Co.Good.Kids, на початок сторінки">
+          <Image src={logo} alt="" width={80} height={46} widths={[80, 160]} sizes="80px" format="webp" />
+        </a>
+        <a class="footer__phone" href={phone.href}>{phone.display}</a>
+        <p class="footer__muted">{hours}</p>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title">Адреси</h2>
+        <ul class="footer__list">
+          {locations.map((l) => (
+            <li>
+              <span>{l.address}</span>
+              <a href={l.map} target="_blank" rel="noopener">Маршрут до локації {l.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title">Пошта і соцмережі</h2>
+        <a href={email.href}>{email.display}</a>
+        <ul class="footer__socials">
+          {socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <nav aria-label="Розділи сторінки у футері">
+        <ul class="footer__nav">
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><FutureLink note={FUTURE} class="fl">Сторінки програм</FutureLink></li>
+          <li><FutureLink note={FUTURE} class="fl">Галерея</FutureLink></li>
+        </ul>
+      </nav>
+      <p class="footer__muted">© {year} Co.Good.Kids</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,11 @@
+---
+// The only red element on the page: a real tel: link (concept: "нашийник" = where to call).
+import Icon from "./Icon.astro";
+import { phone } from "../data/site";
+interface Props { label: string; short?: string; size?: "lg" | "md"; class?: string; rec?: string; block?: boolean; }
+const { label, short, size = "lg", class: cls, rec, block = false } = Astro.props;
+---
+<a class:list={["btn btn--call", `btn--${size}`, { "btn--block": block }, cls]} href={phone.href} data-rec={rec}>
+  <Icon name="phone" class="btn__icon" />
+  {short ? (<><span class="btn__long">{label}</span><span class="btn__short">{short}</span></>) : <span>{label}</span>}
+</a>

@@ -1,0 +1,265 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import StickyBar from "../components/StickyBar.astro";
+import CallButton from "../components/CallButton.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Photo from "../components/Photo.astro";
+import Icon from "../components/Icon.astro";
+import "../styles/site.css";
+import { phone, email, hours, hoursLong, locations, programs, dayFacts, faq, socials, FUTURE } from "../data/site";
+
+import drawingTable from "../assets/photos/drawing-table.jpg";
+import outdoorGrass from "../assets/photos/outdoor-grass.jpg";
+import blocksTower from "../assets/photos/blocks-tower.jpg";
+import playground from "../assets/photos/playground.jpg";
+import groupHearts from "../assets/photos/group-hearts.jpg";
+import friendsSwing from "../assets/photos/friends-swing.jpg";
+import girlPlush from "../assets/photos/girl-plush.jpg";
+import sortingColors from "../assets/photos/sorting-colors.jpg";
+import swing from "../assets/photos/swing.jpg";
+import feltCraft from "../assets/photos/felt-craft.jpg";
+import sunflowers from "../assets/photos/sunflowers.jpg";
+
+const title = "Приватний садок у Львові та Брюховичах | Co.Good.Kids";
+const description = "Приватний садок Co.Good.Kids з 2021 року: Львів (Голоско) і Брюховичі. Від 2 років, харчування 4 рази на день, укриття. Запис на екскурсію телефоном.";
+const h1 = "Приватний дитячий садок у Львові на Голоску та в Брюховичах";
+
+const gallery = [
+  { src: groupHearts, alt: "Діти з вихователькою показують сердечка руками в ігровій кімнаті", pos: "50% 50%", area: "a" },
+  { src: friendsSwing, alt: "Дві дівчинки усміхаються в підвісному кріслі-гойдалці", pos: "50% 30%", area: "b" },
+  { src: girlPlush, alt: "Дівчинка обіймає м’яку іграшку-котика", pos: "50% 20%", area: "c" },
+  { src: sortingColors, alt: "Хлопчик сортує кольорові помпони на занятті з моторики", pos: "50% 40%", area: "d" },
+  { src: swing, alt: "Дівчинка гойдається в плетеному кріслі біля вікна", pos: "50% 55%", area: "e" },
+  { src: feltCraft, alt: "Дівчинка викладає фігурки з кольорового фетру", pos: "50% 25%", area: "f" },
+  { src: sunflowers, alt: "Хлопчик дарує дівчинці букет соняшників", pos: "50% 40%", area: "g" },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ChildCare",
+      name: "Co.Good.Kids",
+      description,
+      foundingDate: "2021",
+      telephone: "+380984355355",
+      email: email.display,
+      openingHours: "Mo-Fr 08:30-18:30",
+      areaServed: ["Львів", "Брюховичі"],
+      address: [
+        { "@type": "PostalAddress", streetAddress: "вул. Малоголосківська, 16", addressLocality: "Львів", addressCountry: "UA" },
+        { "@type": "PostalAddress", streetAddress: "вул. Курортний проїзд, 1", addressLocality: "Брюховичі", addressCountry: "UA" },
+      ],
+      sameAs: socials.map((s) => s.url),
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} data-rec="SEO-R004" />
+  </Fragment>
+
+  <Header slot="header" />
+
+  <!-- 1. Hero -->
+  <Section id="hero" class="hero" rec="R-UX-01,SEO-R001,MA-R005">
+    <div class="container hero__text">
+      <h1 class="hero__title">{h1}</h1>
+      <p class="hero__lead">Дитячий садок, де кожна дитина росте в теплі, радості та безпеці. Працюємо з 2021 року, приймаємо дітей від 2 років, {hours}.</p>
+      <div class="hero__actions">
+        <CallButton label="Подзвонити й записатися на екскурсію" short="Подзвонити й записатися" />
+        <a class="link-quiet" href="#locations">Обрати локацію</a>
+      </div>
+    </div>
+    <div class="hero__ribbon">
+      <figure class="ribbon__item ribbon__item--1">
+        <Photo src={drawingTable} alt="Діти малюють разом за круглим столом у світлій групі" sizes="(min-width: 1100px) 40vw, 100vw" pos="50% 68%" eager />
+      </figure>
+      <figure class="ribbon__item ribbon__item--2">
+        <Photo src={outdoorGrass} alt="Діти в панамках граються на траві з кольоровими фігурами" sizes="(min-width: 1100px) 32vw, 1px" pos="50% 45%" />
+      </figure>
+      <figure class="ribbon__item ribbon__item--3">
+        <Photo src={blocksTower} alt="Дівчинка показує вежу з кольорових кубиків" sizes="(min-width: 1100px) 30vw, 1px" pos="50% 30%" />
+      </figure>
+    </div>
+  </Section>
+
+  <!-- 2. Locations -->
+  <Section id="locations" class="section locations" rec="R-UX-02">
+    <div class="container">
+      <div class="section-head">
+        <h2>Дві локації: у місті й у парку</h2>
+        <p class="section-head__text">Голоско у Львові та паркова зона Брюховичів. Маршрут відкриється в Google Maps.</p>
+      </div>
+      <div class="places">
+        {locations.map((l) => (
+          <article class="place">
+            <h3 class="place__name">{l.name}</h3>
+            <p class="place__character">{l.character}</p>
+            <p class="place__address">{l.address}</p>
+            <div class="place__actions">
+              <a class="btn btn--outline btn--md" href={l.map} target="_blank" rel="noopener">
+                <Icon name="pin" class="btn__icon" /><span>Маршрут</span>
+              </a>
+              <CallButton label="Подзвонити" size="md" />
+            </div>
+            <FutureLink note={FUTURE} class="fl">Сторінка філії</FutureLink>
+          </article>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 3. Programs -->
+  <Section id="programs" class="section programs" rec="R-UX-06">
+    <div class="container">
+      <div class="section-head">
+        <h2>Програми за віком</h2>
+        <p class="section-head__text">Від перших занять разом із батьками до підготовки до школи.</p>
+      </div>
+      <ol class="steps">
+        {programs.map((p, i) => (
+          <li class="step" data-reveal style={`--i:${i}; --reveal-delay:${i * 80}ms`}>
+            {p.age.length ? (
+              <>
+                <p class="step__age" aria-hidden="true">{p.age.map((a) => <span>{a}</span>)}</p>
+                <div class="step__body">
+                  <h3 class="step__title">{p.title}<span class="visually-hidden">, вік {p.age.join(" і ")}</span></h3>
+                  <p>{p.text}</p>
+                </div>
+                <FutureLink note={FUTURE} class="fl">Детальніше</FutureLink>
+              </>
+            ) : (
+              <>
+                <h3 class="step__age step__age--word">{p.title}</h3>
+                <div class="step__body">
+                  <p>{p.text}</p>
+                </div>
+                <FutureLink note={FUTURE} class="fl">Детальніше</FutureLink>
+              </>
+            )}
+          </li>
+        ))}
+      </ol>
+      <div class="programs__note">
+        <p>Вартість і розклад повідомимо телефоном.</p>
+        <CallButton label="Подзвонити" size="md" />
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. Day -->
+  <Section id="day" class="section day">
+    <div class="container day__grid">
+      <div class="day__text">
+        <h2>День у садку</h2>
+        <h3 class="day__statement">Укриття і закриті майданчики</h3>
+        <p class="day__lead">У садку є надійне укриття, а гуляють діти на закритих сучасних майданчиках.</p>
+        <ul class="day__facts">
+          {dayFacts.map((f) => <li>{f}</li>)}
+        </ul>
+      </div>
+      <figure class="day__photo">
+        <Photo src={playground} alt="Хлопчики в яскравих жилетах на дитячому майданчику" sizes="(min-width: 1100px) 34vw, 100vw" pos="50% 45%" />
+      </figure>
+    </div>
+  </Section>
+
+  <!-- 5. Gallery -->
+  <Section id="gallery" class="section gallery" rec="R-UX-08">
+    <div class="container">
+      <div class="section-head">
+        <h2>Будні в садку</h2>
+        <p class="section-head__text">Справжні фото з садка: заняття, ігри, свята. Педагогів і відгуки батьків показуємо в хайлайтах Instagram.</p>
+      </div>
+      <ul class="mosaic" aria-label="Фото з життя садка">
+        {gallery.map((g) => (
+          <li class={`mosaic__item mosaic__item--${g.area}`}>
+            <Photo src={g.src} alt={g.alt} sizes={g.area === "a" ? "(min-width: 1100px) 48vw, 82vw" : "(min-width: 1100px) 24vw, 82vw"} pos={g.pos} />
+          </li>
+        ))}
+      </ul>
+      <div class="gallery__more">
+        <a class="link-quiet" href={socials[0].url} target="_blank" rel="noopener">Більше фото й відгуки в Instagram</a>
+        <FutureLink note={FUTURE} class="fl">Уся галерея</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. First visit -->
+  <Section id="first-visit" class="section visit">
+    <div class="container visit__inner">
+      <h2>Як записатися</h2>
+      <ol class="route">
+        <li>Дзвінок</li>
+        <li>Екскурсія садком</li>
+        <li>Коротка зустріч із педагогом</li>
+      </ol>
+      <p class="visit__text">Дітей від 2 років приймаємо після короткої адаптаційної зустрічі з педагогом.</p>
+      <div class="visit__cta">
+        <CallButton label="Подзвонити й записатися на екскурсію" short="Подзвонити й записатися" />
+        <p class="visit__hours">Телефонуйте {hoursLong}</p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 7. FAQ -->
+  <Section id="faq" class="section faq" rec="SEO-R004">
+    <div class="container faq__grid">
+      <div class="faq__head">
+        <h2>Коротко про головне</h2>
+        <p class="section-head__text">Не знайшли відповіді? Запитайте телефоном.</p>
+      </div>
+      <div class="faq__list">
+        {faq.map((f) => (
+          <details class="faq__item">
+            <summary><h3 class="faq__q">{f.q}</h3><span class="faq__sign" aria-hidden="true"></span></summary>
+            <p class="faq__a">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 8. Contacts -->
+  <Section id="contacts" class="section contacts">
+    <div class="container contacts__grid">
+      <div class="contacts__main">
+        <h2>Контакти</h2>
+        <a class="contacts__phone" href={phone.href}>{phone.display}</a>
+        <p class="contacts__hours">{hours}. Телефонуйте, щоб записатися на екскурсію.</p>
+        <a class="contacts__email" href={email.href}>{email.display}</a>
+      </div>
+      <div class="contacts__side">
+        <ul class="contacts__places">
+          {locations.map((l) => (
+            <li>
+              <h3 class="contacts__place-name">{l.name}</h3>
+              <p>{l.address}</p>
+              <a class="btn btn--outline btn--md" href={l.map} target="_blank" rel="noopener"><Icon name="pin" class="btn__icon" /><span>Маршрут</span></a>
+            </li>
+          ))}
+        </ul>
+        <ul class="contacts__socials" aria-label="Соцмережі">
+          {socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Fragment slot="footer">
+    <Footer />
+    <StickyBar />
+  </Fragment>
+</Base>

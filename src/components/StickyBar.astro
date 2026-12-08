@@ -1,0 +1,29 @@
+---
+// Mobile only (concept 8.6): appears after the first screen, hides when an in-content call button or the footer is on screen.
+import Icon from "./Icon.astro";
+import { phone } from "../data/site";
+---
+<div class="sticky-bar" data-rec="R-UX-02">
+  <a class="btn btn--call btn--md" href={phone.href}><Icon name="phone" class="btn__icon" /><span>Подзвонити</span></a>
+  <a class="btn btn--outline btn--md" href="#locations"><Icon name="pin" class="btn__icon" /><span>Маршрут</span></a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>(".sticky-bar");
+  const hero = document.getElementById("hero");
+  if (bar && hero && "IntersectionObserver" in window) {
+    const watched = [...document.querySelectorAll<HTMLElement>("main .btn--call, .footer")];
+    const onScreen = new Set<Element>();
+    let heroVisible = true;
+    const update = () => bar.classList.toggle("is-shown", !heroVisible && onScreen.size === 0);
+    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; update(); }, { threshold: 0 }).observe(hero);
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target);
+      update();
+    }, { threshold: 0.5 });
+    watched.forEach((el) => io.observe(el));
+    const contacts = document.getElementById("contacts");
+    if (contacts) new IntersectionObserver(([e]) => { e.isIntersecting ? onScreen.add(contacts) : onScreen.delete(contacts); update(); }, { threshold: 0 }).observe(contacts);
+    bar.classList.add("is-ready");
+  }
+</script>
